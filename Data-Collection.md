@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | A Google-generated messaging token that allows us to send messages to the device or browser | `https://android.googleapis.com/gcm/send/<id>` | [PushSubscription](https://developer.mozilla.org/en-US/docs/Web/API/PushSubscription) |
 | Encrypted push message public key & salt (required for sending) | `fD0rNo/DcGCOLa6dSTe+Tw==` | [subscription.keys.auth & subscription.keys.p256](https://developers.google.com/web/updates/2016/03/web-push-encryption) |
-| SHA1 and MD5 hashed email address (if voluntarily provided) | `9e107d9d372bb6826bd81d3542a419d6` | (public implementation) 
+| SHA1 and MD5 hashed email address (*only if voluntarily provided by developer*) | `9e107d9d372bb6826bd81d3542a419d6` | (public implementation) 
 | The device model and version  | `MacIntel Safari (10.0)`, `Win32 Chrome (53.0`), `Win64 Firefox (49.0)` | [window.navigator.userAgent](https://developer.mozilla.org/en-US/docs/Web/API/Window/navigator) |
 | The browser's language setting | `en-US` | [window.navigator.language](https://developer.mozilla.org/en-US/docs/Web/API/NavigatorLanguage/language) |
 
