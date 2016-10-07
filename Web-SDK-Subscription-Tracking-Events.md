@@ -16,3 +16,7 @@ Web SDK Subscription Tracking Events
 | `popoverAllowClick` |  | User clicks blue Continue button |
 | `popoverCancelClick` |  | User clicks the text No Thanks |
 | `popoverClosed` |  | Slidedown prompt is dismissed (clicking either No Thanks or Continue will dismiss the prompt) |
+
+| Registration Event Name | Event Arguments | Occurs when... |
+| --- | --- | --- |
+| `register` |  | Successfully registered a user with OneSignal |
