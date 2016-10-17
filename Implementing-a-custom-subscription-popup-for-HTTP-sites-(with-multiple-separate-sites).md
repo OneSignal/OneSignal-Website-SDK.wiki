@@ -52,7 +52,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
             // Do we trust the sender of this message?
             if (event.origin !== "a.com" ||
                 event.origin !== "b.com" ||
-                event.origin !== "c.com" || )
+                event.origin !== "c.com")
                 return;
 
             // event.source is window.opener
@@ -62,19 +62,43 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
             // you must do in any case), a convenient idiom for replying to a
             // message is to call postMessage on event.source and provide
             // event.origin as the targetOrigin.
-            if (event.data.command === 'query')
-                Promise.all(OneSignal.isPushNotificationsEnabled(),
-                    OneSignal.getTags(),
-                    OneSignal.getUserId())
-                .then(function(results) {
-                    event.source.postMessage(command: 'reply', extra: results,
-                        event.origin);
+            if (event.data.command === 'query') {
+                OneSignal.push(function() {
+                  Promise.all(OneSignal.isPushNotificationsEnabled(),
+                              OneSignal.getTags(),
+                              OneSignal.getUserId())
+                         .then(function(results) {
+                             event.source.postMessage({
+                                    command: 'reply',
+                                    extra: results
+                                },
+                                event.origin);
+                        });
+                    });
+            } else if (event.data.command === 'subscribe') {
+                OneSignal.push(function() {
+                  var tags = {};
+                  tags[event.data.extra.origin] = true;
+                  /*
+                  	The user is already subscribed to push notifications on https://push.yoursite.com.
+                    All sites opening a popup to https://push.yoursite.com share a subscription.
+                    To simulate separate subscriptions for sites, we'll just tag the subscriber as
+                    having subscribed on multiple sites using our tagging system (key-value attribute pairs)
+                    and when we send notifications we can target users with only a specific site's tag.
+                    
+                    The tag key is the site's origin. e.g. http://abc.com.
+                  */
+                  OneSignal.sendTags(tags);
                 });
-        });
-        }
+            }
         }
 
         window.addEventListener("message", receiveMessage, false);
+		OneSignal.push(function() {
+          OneSignal.on('initialize', function() {
+            window.addEventListener("message", receiveMessage, false);
+          });
+        });
     </script>
 </body>
 
