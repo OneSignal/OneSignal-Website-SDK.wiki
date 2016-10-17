@@ -109,6 +109,35 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
 4. For each of your sites a.com, b.com, c.com, create a hidden iFrame pointing to https://push.yoursite.com/iframe.
 
+    ```html
+<html>
+
+<body>
+    <script>
+  		function createHiddenDomIframe(url, name) {
+          var node = document.createElement("iframe");
+          node.style.display = "none";
+          if (!url) {
+            url = 'about:blank';
+          }
+          node.src = url;
+          if (name) {
+            node.name = name;
+          }
+          document.body.appendChild(node);
+          return node;
+        }
+
+		var iframe = createHiddenDomIFrame('https://push.yoursite.com/iframe');
+      	iframe.onload = function() {
+            console.info('iFrame', iframe.src, 'finished loading.');
+            
+        });
+    </script>
+</body>
+
+</html>
+    ```
 ### Technical Explanation for Steps
 
 Step #3:
