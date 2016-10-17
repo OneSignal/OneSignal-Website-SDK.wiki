@@ -41,59 +41,37 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
         /* From: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#Example */
         window.OneSignal = window.OneSignal || [];
 
-        // Called sometime after postMessage is called
-        function receiveMessage(event) {
-            // Do we trust the sender of this message?
-            if (event.origin !== "a.com" ||
-                event.origin !== "b.com" ||
-                event.origin !== "c.com" || )
-                return;
-
-            // event.source is window.opener
-            // event.data is {command: 'query', extra: {}}
-
-            // Assuming you've verified the origin of the received message (which
-            // you must do in any case), a convenient idiom for replying to a
-            // message is to call postMessage on event.source and provide
-            // event.origin as the targetOrigin.
-            if (event.data.command === 'query' &&
-                event.data.extra === 'userId') {
-                OneSignal.push(function() {
-                    OneSignal.getUserId()
-                        .then(function(userId) {
-                            event.source.postMessage(command: 'reply', extra: {
-                                    type: 'userId',
-                                    userId: userId
-                                },
-                                event.origin);
-                        });
-                });
-            } else if (event.data.command === 'query' &&
-                event.data.extra === 'tags') {
-                OneSignal.push(function() {
-                    OneSignal.getTags()
-                        .then(function(tags) {
-                            event.source.postMessage(command: 'reply', extra: {
-                                    type: 'tags',
-                                    tags: tags
-                                },
-                                event.origin);
-                        });
-                });
+        var initOptions = {};
+        if (initOptions === {}) {
+            console.error('Make sure to follow our
             }
-            else if (event.data.command === 'query' &&
-                event.data.extra === 'subscription') {
-                OneSignal.push(function() {
-                    OneSignal.isPushNotificationsEnabled()
-                        .then(function(isSubscribed) {
-                            event.source.postMessage(command: 'reply', extra: {
-                                    type: 'subscription',
-                                    subscription: isSubscribed
-                                },
-                                event.origin);
-                        });
-                });
-            }
+            window.OneSignal.init(initOptions);
+
+            // Called sometime after postMessage is called
+            function receiveMessage(event) {
+                // Do we trust the sender of this message?
+                if (event.origin !== "a.com" ||
+                    event.origin !== "b.com" ||
+                    event.origin !== "c.com" || )
+                    return;
+
+                // event.source is window.opener
+                // event.data is {command: 'query', extra: {}}
+
+                // Assuming you've verified the origin of the received message (which
+                // you must do in any case), a convenient idiom for replying to a
+                // message is to call postMessage on event.source and provide
+                // event.origin as the targetOrigin.
+                if (event.data.command === 'query')
+                    Promise.all(OneSignal.isPushNotificationsEnabled(),
+                        OneSignal.getTags(),
+                        OneSignal.getUserId())
+                    .then(function(results) {
+                        event.source.postMessage(command: 'reply', extra: results,
+                            event.origin);
+                    });
+            });
+        }
         }
 
         window.addEventListener("message", receiveMessage, false);
@@ -113,31 +91,104 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 <html>
 
 <body>
+    <button id="subscribe-button">Subscribe To Push Notifications</button>
     <script>
-  		function createHiddenDomIframe(url, name) {
-          var node = document.createElement("iframe");
-          node.style.display = "none";
-          if (!url) {
-            url = 'about:blank';
-          }
-          node.src = url;
-          if (name) {
-            node.name = name;
-          }
-          document.body.appendChild(node);
-          return node;
+        function createHiddenDomIframe(url, name) {
+            var node = document.createElement("iframe");
+            node.style.display = "none";
+            if (!url) {
+                url = 'about:blank';
+            }
+            node.src = url;
+            if (name) {
+                node.name = name;
+            }
+            document.body.appendChild(node);
+            return node;
         }
 
-		var iframe = createHiddenDomIFrame('https://push.yoursite.com/iframe');
-      	iframe.onload = function() {
-            console.info('iFrame', iframe.src, 'finished loading.');
-            
+        function openPopup(url) {
+            var dualScreenLeft = window.screenLeft != undefined ? window.screenLeft : screen.left;
+            var dualScreenTop = window.screenTop != undefined ? window.screenTop : screen.top;
+            var thisWidth = window.innerWidth ? window.innerWidth : document.documentElement.clientWidth ? document.documentElement.clientWidth : screen.width;
+            var thisHeight = window.innerHeight ? window.innerHeight : document.documentElement.clientHeight ? document.documentElement.clientHeight : screen.height;
+            var childWidth = OneSignal._windowWidth;
+            var childHeight = OneSignal._windowHeight;
+            var left = ((thisWidth / 2) - (childWidth / 2)) + dualScreenLeft;
+            var top = ((thisHeight / 2) - (childHeight / 2)) + dualScreenTop;
+            window.open(url, "yoursite-http-popup", 'scrollbars=yes, width=' + childWidth + ', height=' + childHeight + ', top=' + top + ', left= + '
+                left);
+        }
+
+        var isSubscribedToOneSignal = false;
+        var oneSignalUserId = null;
+        var savedTags = null;
+
+        var iframe = createHiddenDomIFrame('https://push.yoursite.com/iframe');
+        iframe.onload = function() {
+        console.info('iFrame', iframe.src, 'finished loading.');
+
+        // Ask our iframe whether the user is subscribed,  the saved tags 
+        // OneSignal has stored for this user, and the user's OneSignal user ID, 
+        // which only exists if the user is successfully subscribed
+        iframe.postMessage({
+            command: 'query'
+        });
+
+        function receiveMessage(event) {
+            // Do we trust the sender of this message?  (might be
+            // different from what we originally opened, for example).
+            if (event.origin !== "https://push.yoursite.com/iframe")
+                return;
+
+            if (event.data.command === 'reply') {
+                var results = event.data.extra;
+                isSubscribedToOneSignal = results[0];
+                savedTags = results[1];
+                oneSignalUserId = results[2];
+
+                // Dispatch the done event
+                window.dispatchEvent(new Event('iframeinitialize'));
+            }
+        }
+
+        window.addEventListener("message", receiveMessage, false);
+
+
+        // After the iframe has sent us the user's subscription state, saved tags, and user ID
+        // We can decide how to prompt the user
+        window.addEventListener('iframeinitialize', function(e) {
+            document.querySelector('#subscribe-button').addEventListener('click', function() {
+                if (!isSubscribedToOneSignal) {
+                    /*
+                    	Because the user isn't subscribed to push notifications on https://push.yoursite.com,
+                        we have to actually subscribe the user first before doing anything else.
+                    */
+                    openPopup('https://push.yoursite.com/subscribe?origin=' + location.origin);
+                } else {
+                  /*
+                  	The user is already "actually" subscribed to push notifications. We can just set a tag on
+                    their user record to say they are also subscribed to this specific site.
+                    
+                    We should postmessage this command to the iframe, since the iframe can easily set a tag
+                    on the user, taking advantage of the methods available on the web SDK.
+                  */
+                    iframe.postMessage({command: 'subscribe', extra: {
+                      origin: location.origin
+                    }});
+                }
+            });
+        }, false);
+
         });
     </script>
 </body>
 
 </html>
     ```
+
+
+
 ### Technical Explanation for Steps
 
 Step #3:
