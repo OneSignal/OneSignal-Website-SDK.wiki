@@ -148,7 +148,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
         var oneSignalUserId = null;
         var savedTags = null;
 
-        var iframe = createHiddenDomIFrame('https://push.yoursite.com/iframe');
+        var iframe = createHiddenDomIframe('https://push.yoursite.com/iframe');
         iframe.onload = function() {
         console.info('iFrame', iframe.src, 'finished loading.');
 
@@ -212,6 +212,8 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
     ```
 
     *What you've made*: Some code on the host page that can open the popup for subscribing users, communicate with the iframe to "subscribe" users to different sites by using tags to virtually separate subscriptions.
+
+5. 
 
 ### Technical Explanation for Steps
 
