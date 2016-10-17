@@ -133,7 +133,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
     *What you've made*: An iframe that can accept queries from the host page for the user's subscription state, OneSignal ID, and stored tags.
 
-4. For each of your sites a.com, b.com, c.com, create a hidden iFrame pointing to https://push.yoursite.com/iframe.
+4. For each of your sites a.com, b.com, c.com, create a hidden iFrame pointing to /iframe:
 
     ```html
 <html>
@@ -264,7 +264,92 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
     *What you've made*: Some code on the host page that can open the popup for subscribing users, communicate with the iframe to "subscribe" users to different sites by using tags to virtually separate subscriptions.
 
-5. Add this started code to your
+5. Add this starter code for https://push.yoursite.com/subscribe:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="manifest" href="/manifest.json">
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async="async"></script>
+    <!--<script src="https://127.0.0.1:3001/sdks/OneSignalSDK.js" async></script>-->
+    <title>Title</title>
+</head>
+<body>
+<script>
+    function log() {
+        var args = Array.prototype.slice.call(arguments);
+        args.unshift(location.href + ':');
+        console.log.apply(console, args);
+    }
+
+    function getUrlQueryParam(name) {
+        var url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    }
+
+    log('iFrame page loaded and script running.');
+
+    /* From: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#Example */
+    window.OneSignal = window.OneSignal || [];
+
+    var initOptions = {
+        appId: '4cfd343b-63ee-4322-abb3-defded9e57ed',
+        autoRegister: true
+    };
+    if (initOptions.appId === '200c4456-0ef9-4624-87c5-4267f0f928f3') {
+        log("This is just a demo! Make sure to follow our HTTPS web push setup guide to change the initOptions hash!");
+    }
+
+    OneSignal.push(function() {
+        /*
+            We're subscribing for push notifications in general, but let's tag the user with the site he registered for.
+
+            e.g.
+
+            {
+                'http://abc.com': true
+            }
+
+            In the future, the user's tag list will look like:
+
+            {
+                'http://abc.com': true,
+                'https://test.anothersite.com': true,
+                'http://blah.com': true,
+            }
+
+            ^ Representing all the sites he should receive notifications for, virtually separated by these tags.
+         */
+        var tags = {};
+        tags[getUrlQueryParam('origin')] = true;
+        OneSignal.sendTags(tags);
+        OneSignal.init(initOptions);
+
+        OneSignal.on('register', function() {
+            OneSignal.getUserId()
+                     .then(function(userId) {
+                         log('A user entry has been created on OneSignal. Forwarding this event back to the host page, and closing the popup window.');
+                         window.opener.postMessage({
+                             command: 'doneSubscribing',
+                             extra: {
+                                 userId: userId
+                             }
+                         }, '*');
+                         window.close();
+                     });
+        });
+    });
+</script>
+</body>
+</html>
+```
 
 6. Push notifications are subscribed to and displayed via a new browser feature called service workers. These are basically background workers that can still run code even when your site isn't running (and it's how notifications are displayed when your site isn't open). Service workers are a JavaScript file of regular JavaScript code (with special APIs). 
 
