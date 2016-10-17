@@ -266,7 +266,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
 5. Add this starter code for https://push.yoursite.com/subscribe:
 
-```html
+    ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -349,7 +349,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 </script>
 </body>
 </html>
-```
+    ```
 
 6. Push notifications are subscribed to and displayed via a new browser feature called service workers. These are basically background workers that can still run code even when your site isn't running (and it's how notifications are displayed when your site isn't open). Service workers are a JavaScript file of regular JavaScript code (with special APIs). 
 
