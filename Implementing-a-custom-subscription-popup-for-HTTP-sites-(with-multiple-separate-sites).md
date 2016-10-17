@@ -213,7 +213,25 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
     *What you've made*: Some code on the host page that can open the popup for subscribing users, communicate with the iframe to "subscribe" users to different sites by using tags to virtually separate subscriptions.
 
-5. 
+5. Push notifications are subscribed to and displayed via a new browser feature called service workers. These are basically background workers that can still run code even when your site isn't running (and it's how notifications are displayed when your site isn't open). Service workers are a JavaScript file of regular JavaScript code (with special APIs). 
+
+    Our web SDK automatically registers a service worker when users subscribe in the popup.
+
+    Due to your special integration case, you'll have to make it such that, if a browser requests https://push.yoursite.com/OneSignalSDKWorker.js or https://push.yoursite.com/OneSignalSDKUpdaterWorker.js, return the same importScripts('...') string with a random query parameter.
+
+    The browser will automatically check this endpoint every 24 hours and automatically update our worker if there's a change. This is important so that visitors are always using our latest web SDK! We're making major improvements in the way users receive notifications in the next few weeks, and we continue to release bug fixes for existing issues.
+
+    For example, if I were to request https://push.yoursite.com/OneSignalSDKUpdaterWorker.js 5 times, your server might return:
+
+    ```js
+importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=1');
+importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=2');
+importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=3');
+importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=4');
+importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=5');
+    ```
+
+    As long as a different query parameter is returned (random or incrementing string), the service worker should be able to update itself.
 
 ### Technical Explanation for Steps
 
