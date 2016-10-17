@@ -232,9 +232,3 @@ importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js?v=5');
     ```
 
     As long as a different query parameter is returned (random or incrementing string), the service worker should be able to update itself.
-
-### Technical Explanation for Steps
-
-Step #3:
-
-The iframe sets up a message listener to accept postmessages from pages a.com, b.com, or c.com.
