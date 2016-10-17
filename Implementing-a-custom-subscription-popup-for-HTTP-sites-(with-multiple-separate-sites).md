@@ -187,10 +187,10 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 </html>
     ```
 
-
+    *What you've made*: Some code on the host page that can open the popup for subscribing users, communicate with the iframe to "subscribe" users to different sites by using tags to virtually separate subscriptions.
 
 ### Technical Explanation for Steps
 
 Step #3:
 
-The iframe sets up a message listener to accept postmessages from pages a.com, b.com, or c.com. If a.com, b.com, or c.com is querying the iframe for 
+The iframe sets up a message listener to accept postmessages from pages a.com, b.com, or c.com.
