@@ -20,8 +20,59 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
 1. Choose a subdomain to subscribe users on (e.g. https://push.yoursite.com). Create a blank (for now) subscription page like https://push.yoursite.com/subscribe where users will be redirected to in the HTTP subscription popup. Create another blank page (just for now) like https://push.yoursite.com/iframe to be used later for the iframe you'll place on each of your sites.
 
-What you've made: A subdomain to subscribe users on, and two blank pages to be used later on in this guide (e.g. /subscribe and /iframe).
+    *What you've made*: A subdomain to subscribe users on, and two blank pages to be used later on in this guide (e.g. /subscribe and /iframe).
 
 2. Follow our [HTTPS web push setup guide](https://documentation.onesignal.com/docs/web-push-sdk-setup-https) for https://push.yoursite.com/subscribe. You should be able to subscribe yourself on https://push.yoursite.com/subscribe for now, just to know your initial integration is correct. The way users subscribe will be modified further down this guide, since users from each of your sites share the same subscription on https://push.yoursite.com/subscribe, and we have to differentiate users coming from a.com, b.com, and c.com.
 
-3. 
+    *What you've made*: A working https://push.yoursite.com/subscribe page that can subscribe visitors to push notifications. This isn't our final page yet though! A lot of modifications need to be made to this page.
+
+
+3. For each of your sites a.com, b.com, c.com, create an iFrame pointing to https://push.yoursite.com/iframe. Add this starter code:
+
+    ```js
+/* From: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#Example */
+
+window.OneSignal = window.OneSignal || [];
+
+// Called sometime after postMessage is called
+function receiveMessage(event)
+{
+  // Do we trust the sender of this message?
+  if (event.origin !== "a.com" ||
+      event.origin !== "b.com" ||
+      event.origin !== "c.com" ||)
+    return;
+
+  // event.source is window.opener
+  // event.data is {command: 'query', data: {}}
+
+  // Assuming you've verified the origin of the received message (which
+  // you must do in any case), a convenient idiom for replying to a
+  // message is to call postMessage on event.source and provide
+  // event.origin as the targetOrigin.
+  if (event.data.command === 'query') {
+    OneSignal.push(function() {
+      OneSignal.getUserId()
+               .then(function(userId) {
+                       event.source.postMessage(command: 'reply', data: {
+                                                  type: 'userId',
+                                                  userId: userId
+                                                },
+                                                event.origin);
+                     });
+    });
+  }
+}
+
+window.addEventListener("message", receiveMessage, false);
+    ```
+
+    You'll want to eventually update this code to only accept messages from trusted origins.
+
+4. Create 
+
+### Technical Explanation for Steps
+
+Step #3:
+
+The iframe sets up a message listener to accept postmessages from pages a.com, b.com, or c.com. If a.com, b.com, or c.com is querying the iframe for 
