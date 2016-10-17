@@ -27,49 +27,87 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
     *What you've made*: A working https://push.yoursite.com/subscribe page that can subscribe visitors to push notifications. This isn't our final page yet though! A lot of modifications need to be made to this page.
 
 
-3. For each of your sites a.com, b.com, c.com, create an iFrame pointing to https://push.yoursite.com/iframe. Add this starter code:
+3. Add this starter code to https://push.yoursite.com/iframe:
 
-    ```js
-/* From: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#Example */
+    ```html
+<html>
 
-window.OneSignal = window.OneSignal || [];
+<head>
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async="async"></script>
+</head>
 
-// Called sometime after postMessage is called
-function receiveMessage(event)
-{
-  // Do we trust the sender of this message?
-  if (event.origin !== "a.com" ||
-      event.origin !== "b.com" ||
-      event.origin !== "c.com" ||)
-    return;
+<body>
+    <script>
+        /* From: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage#Example */
+        window.OneSignal = window.OneSignal || [];
 
-  // event.source is window.opener
-  // event.data is {command: 'query', data: {}}
+        // Called sometime after postMessage is called
+        function receiveMessage(event) {
+            // Do we trust the sender of this message?
+            if (event.origin !== "a.com" ||
+                event.origin !== "b.com" ||
+                event.origin !== "c.com" || )
+                return;
 
-  // Assuming you've verified the origin of the received message (which
-  // you must do in any case), a convenient idiom for replying to a
-  // message is to call postMessage on event.source and provide
-  // event.origin as the targetOrigin.
-  if (event.data.command === 'query') {
-    OneSignal.push(function() {
-      OneSignal.getUserId()
-               .then(function(userId) {
-                       event.source.postMessage(command: 'reply', data: {
-                                                  type: 'userId',
-                                                  userId: userId
-                                                },
-                                                event.origin);
-                     });
-    });
-  }
-}
+            // event.source is window.opener
+            // event.data is {command: 'query', extra: {}}
 
-window.addEventListener("message", receiveMessage, false);
+            // Assuming you've verified the origin of the received message (which
+            // you must do in any case), a convenient idiom for replying to a
+            // message is to call postMessage on event.source and provide
+            // event.origin as the targetOrigin.
+            if (event.data.command === 'query' &&
+                event.data.extra === 'userId') {
+                OneSignal.push(function() {
+                    OneSignal.getUserId()
+                        .then(function(userId) {
+                            event.source.postMessage(command: 'reply', extra: {
+                                    type: 'userId',
+                                    userId: userId
+                                },
+                                event.origin);
+                        });
+                });
+            } else if (event.data.command === 'query' &&
+                event.data.extra === 'tags) {
+                OneSignal.push(function() {
+                    OneSignal.getTags()
+                        .then(function(tags) {
+                            event.source.postMessage(command: 'reply', extra: {
+                                    type: 'tags',
+                                    tags: tags
+                                },
+                                event.origin);
+                        });
+                });
+            }
+            else if (event.data.command === 'query' &&
+                event.data.extra === 'subscription) {
+                OneSignal.push(function() {
+                    OneSignal.isPushNotificationsEnabled()
+                        .then(function(isSubscribed) {
+                            event.source.postMessage(command: 'reply', extra: {
+                                    type: 'subscription',
+                                    subscription: isSubscribed
+                                },
+                                event.origin);
+                        });
+                });
+            }
+        }
+
+        window.addEventListener("message", receiveMessage, false);
+    </script>
+</body>
+
+</html>
     ```
 
     You'll want to eventually update this code to only accept messages from trusted origins.
 
-4. Create 
+    *What you've made*: An iframe that can accept queries from the host page for the user's subscription state, OneSignal ID, and stored tags.
+
+4. For each of your sites a.com, b.com, c.com, create a hidden iFrame pointing to https://push.yoursite.com/iframe.
 
 ### Technical Explanation for Steps
 
