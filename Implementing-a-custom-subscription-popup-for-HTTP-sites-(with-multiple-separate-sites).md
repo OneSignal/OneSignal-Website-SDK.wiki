@@ -43,7 +43,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
         var initOptions = {};
         if (initOptions === {}) {
-            console.error('Make sure to follow our HTTPS web push setup guide to change the initOptions variable here! Can't initialize OneSignal with an empty options hash.');
+            console.error("Make sure to follow our HTTPS web push setup guide to change the initOptions variable here! Can't initialize OneSignal with an empty options hash.");
             }
             window.OneSignal.init(initOptions);
 
