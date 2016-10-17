@@ -18,11 +18,15 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
 
 ### Technical Implementation
 
+Note: The code below is working, but will require some changes first. Make sure you substitute in the places where you see an appId with your own appId. Also make sure step #2 has been completed before moving on to step #3 so that a manifest.json exists.
+
 1. Choose a subdomain to subscribe users on (e.g. https://push.yoursite.com). Create a blank (for now) subscription page like https://push.yoursite.com/subscribe where users will be redirected to in the HTTP subscription popup. Create another blank page (just for now) like https://push.yoursite.com/iframe to be used later for the iframe you'll place on each of your sites.
 
     *What you've made*: A subdomain to subscribe users on, and two blank pages to be used later on in this guide (e.g. /subscribe and /iframe).
 
 2. Follow our [HTTPS web push setup guide](https://documentation.onesignal.com/docs/web-push-sdk-setup-https) for https://push.yoursite.com/subscribe. You should be able to subscribe yourself on https://push.yoursite.com/subscribe for now, just to know your initial integration is correct. The way users subscribe will be modified further down this guide, since users from each of your sites share the same subscription on https://push.yoursite.com/subscribe, and we have to differentiate users coming from a.com, b.com, and c.com.
+
+   Note that for new apps you're creating, do not obtain your own web push keys from Google. Use our shared keys.
 
     *What you've made*: A working https://push.yoursite.com/subscribe page that can subscribe visitors to push notifications. This isn't our final page yet though! A lot of modifications need to be made to this page.
 
