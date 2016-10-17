@@ -69,7 +69,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
                         });
                 });
             } else if (event.data.command === 'query' &&
-                event.data.extra === 'tags) {
+                event.data.extra === 'tags') {
                 OneSignal.push(function() {
                     OneSignal.getTags()
                         .then(function(tags) {
@@ -82,7 +82,7 @@ When users visit http://yoursite.com, our SDK still needs to know whether the us
                 });
             }
             else if (event.data.command === 'query' &&
-                event.data.extra === 'subscription) {
+                event.data.extra === 'subscription') {
                 OneSignal.push(function() {
                     OneSignal.isPushNotificationsEnabled()
                         .then(function(isSubscribed) {
