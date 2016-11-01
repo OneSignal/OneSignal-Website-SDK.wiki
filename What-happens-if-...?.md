@@ -3,6 +3,7 @@
 ## Clearing *Cookies and other site and plugin data* after subscribing, and sending another message
 
 Environment: Chrome 54.0.2840.87 (64-bit) on Mac OS X 10.11.6
+
 Revision: `c5ec6c5a12f2ed748bb08c1a8567b3c0df89dccd-refs/branch-heads/2840@{#805}`
 
 1. Subscribe.
