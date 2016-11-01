@@ -24,4 +24,6 @@ No. It looks like the browser sends an unregistration message though:
 
 Yes. Google immediately tells us the user is no longer subscribed. The browser's chrome://gcm-internals does not record any message received.
 
-*Note:* It looks like clearing *Cookies and other site and plugin data* is the only setting necessary in clearing browser data to unsubscribe the user (all the other clearing options are unrelated).
+*Note 1:* It looks like clearing *Cookies and other site and plugin data* is the only setting necessary in clearing browser data to unsubscribe the user (all the other clearing options are unrelated).
+
+*Note 2:* This method of clearing data also unregisters the service worker itself which means the entry in chrome://serviceworker-internals is missing.
