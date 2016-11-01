@@ -5,6 +5,10 @@
 1. Subscribe.
 2. Close the tab you subscribed on.
 3. Clear *Cookies and other site and plugin data* (Settings -> Privacy -> Clear Browsing Data...).
+4. Send yourself a notification.
+5. Observe delivery results are okay.
+6. Send yourself another notification.
+7. Observe delivery results mark you as unsubscribed.
 
 #### Do we get a unsubscription event right after the first message delivery?
 
