@@ -21,3 +21,7 @@ $ sudo killall apsd
     Yields no output when directly calling `registerForPushNotifications()` to see the `Permission denied` error.
 
 2. Mac OS X's `Console.app` shows no output when directly calling `registerForPushNotifications()`.
+
+## Solution
+
+Change Safari icons upload to just one textbox to guarantee correct icon size. Won't fix underlying mysterious problem, but will make our packages technically correct and easier for users to make correct which should reduce occurrence of this issue.
