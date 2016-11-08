@@ -19,3 +19,5 @@ $ sudo killall apsd
     ```
 
     Yields no output when directly calling `registerForPushNotifications()` to see the `Permission denied` error.
+
+2. Opening Mac OS X's `Console.app` yields no output when directly calling `registerForPushNotifications()`.
