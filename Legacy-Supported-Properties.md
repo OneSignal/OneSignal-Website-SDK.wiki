@@ -1,0 +1,16 @@
+Some things to support for future SDK releases.
+
+### Events
+- Everything listed here in [Subscription Tracking Events](https://github.com/OneSignal/OneSignal-Website-SDK/wiki/Web-SDK-Subscription-Tracking-Events), includes `notificationPermissionChange`
+- HTTP permission prompt events, including the `popupWindowTimeout`
+
+### Properties
+- `OneSignal.config`
+- `OneSignal.config.dangerouslyResetUserSubscriptions`
+- `OneSignal.SERVICE_WORKER_PATH`
+- `OneSignal.SERVICE_WORKER_UPDATER_PATH`
+
+### Methods
+- `OneSignal.checkAndWipeUserSubscription()`
+- `OneSignal.showHttpPermissionRequest()`
+- `OneSignal.getSubscription()`
