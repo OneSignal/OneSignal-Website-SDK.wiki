@@ -1,6 +1,6 @@
 # What happens if you change the app ID?
 
-The SDK no longer automatically unsubscribes or modifies IndexedDB data when an App ID is detected to be different from before.
+The SDK no longer automatically unsubscribes or modifies IndexedDB data when an App ID is detected to be different from before. This behavior was dangerous, so it was removed.
 
 Instead, for existing users, the user will receive a new user ID, since users are registered on every new session, and the registration now occurs on a different app ID, so OneSignal will create a new user ID since it isn't able to find a previous user with the provided registration token.
 
