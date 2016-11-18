@@ -8,6 +8,8 @@ The user will keep the same registration token and the same push subscription. T
 
 For upgrades from HTTP to HTTPS, the change of origin automatically wipes out all IndexedDB data and push subscription, so users upgrading from HTTP to HTTPS only need to use a new app ID.
 
+Note: In a future SDK update, I think it'd be great if all data could be segmented by app ID, so that switching between app IDs doesn't erase data.
+
 # When do we get an unsubscription event from Google?
 
 ## Clearing *Cookies and other site and plugin data* after subscribing, and sending another message
