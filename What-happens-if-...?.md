@@ -1,3 +1,13 @@
+# What happens if you change the app ID?
+
+The SDK no longer automatically unsubscribes or modifies IndexedDB data when an App ID is detected to be different from before.
+
+Instead, for existing users, the user will receive a new user ID, since users are registered on every new session, and the registration now occurs on a different app ID, so OneSignal will create a new user ID since it isn't able to find a previous user with the provided registration token.
+
+The user will keep the same registration token and the same push subscription. This means that for non-working subscriptions, it will not be fixed by creating a new app.
+
+For upgrades from HTTP to HTTPS, the change of origin automatically wipes out all IndexedDB data and push subscription, so users upgrading from HTTP to HTTPS only need to use a new app ID.
+
 # When do we get an unsubscription event from Google?
 
 ## Clearing *Cookies and other site and plugin data* after subscribing, and sending another message
