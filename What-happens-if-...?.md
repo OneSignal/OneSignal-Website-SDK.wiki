@@ -1,3 +1,7 @@
+# What happens if you switch to HTTPS from a single app (keeping the same app)?
+
+The user's client-side IndexedDb data and push subscription will no longer exist, since the HTTPS site is a different origin. A new user entry will be created for the user, in the same OneSignal app, since there is no user with an existing subscription that matches the newly obtained subscription after the user subscribes.
+
 # What happens if you change the app ID?
 
 The SDK no longer automatically unsubscribes or modifies IndexedDB data when an App ID is detected to be different from before. This behavior was dangerous, so it was removed.
