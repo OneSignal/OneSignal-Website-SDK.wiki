@@ -14,3 +14,4 @@ Some things to support for future SDK releases.
 - `OneSignal.checkAndWipeUserSubscription()`
 - `OneSignal.showHttpPermissionRequest()`
 - `OneSignal.getSubscription()`
+- `OneSignal.registerForPushNotifications({autoAccept: true})`
