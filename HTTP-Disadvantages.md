@@ -1,0 +1,1 @@
+- No automatic registration for users who have already granted permissions, since users must visit the popup to subscribe
