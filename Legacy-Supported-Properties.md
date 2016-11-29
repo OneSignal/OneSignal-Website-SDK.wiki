@@ -3,6 +3,7 @@ Some things to support for future SDK releases.
 ### Events
 - Everything listed here in [Subscription Tracking Events](https://github.com/OneSignal/OneSignal-Website-SDK/wiki/Web-SDK-Subscription-Tracking-Events), includes `notificationPermissionChange`
 - HTTP permission prompt events, including the `popupWindowTimeout`
+- Notify button `notifyButtonButtonClick`
 
 ### Properties
 - `OneSignal.config`
