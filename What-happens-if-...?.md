@@ -1,8 +1,23 @@
-# What fixes are available if a single app is used for multiple origins?
+# What fixes are available if a single HTTPS app is used for multiple origins?
 
-For HTTPS sites only:
+#### Complex way losing the least amount of existing subscribers
+Note that HTTP apps don't have this issue since all of its users are subscribed from origin. But for HTTPS sites:
 
-Modify the service worker file to trigger a browser-based update check after 24 hours. As part of the modification, call importScripts() on a special script (to be written) that fetches a page on a site. This result returns true or false ... actually this won't work the JS has to actually be executed by the browser. But the service worker can send OneSignal its origin, and we can use this 
+Modify the service worker file to trigger a browser-based update check after 24 hours. As part of the modification, call importScripts() to a special script (to be written) that modifies the app ID in IndexedDB and registers user's existing push subscription to the new app ID.
+
+Because the service worker file has been modified, the browser itself will update the service worker and run our new script, so this is guaranteed to be run eventually, especially if we send another push notification after 24 hours of this modification, since I think browsers also perform their SW update check on a push event.
+
+The script will copy the push subscription details on to a new OneSignal app. It can also remove push subscription details from the existing OneSignal app to show progress and prevent the user from getting another duplicate notification.
+
+The script must have the other app's OneSignal IDs hardcoded. Something like a "if you, the worker, is running on origin c.example.com, please resubscribe for push on this new app ID c". Hardcoding the information into the script is the only way to prevent another round trip from occurring to fetch new information.
+
+If a user is no longer subscribed, after or on Chrome 55 we can re-subscribe in the SW using PushSubscriptionOptions without needing to fetch the manifest.json gcm_sender_id.
+
+#### Current More Straightforward Way (loses inactive existing subscribers)
+
+We currently ask clients to simply create new OneSignal apps for each origin and update the app ID for each origin's init script.
+
+The difference between this shorter approach and the above longer approach is that the above approach should theoretically resubscribe all subscribers who have an active service worker.
 
 # What happens if you switch to HTTPS from a single app (keeping the same app)?
 
