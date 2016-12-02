@@ -1,0 +1,4 @@
+- Invalid init configuration (missing commas, wrong init properties)
+- Inconsistent subscription state (state partially cleared)
+- Mismatched Credentials
+- Switching to HTTPS without creating a new app
