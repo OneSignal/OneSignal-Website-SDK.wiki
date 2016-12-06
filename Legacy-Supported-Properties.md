@@ -16,3 +16,13 @@ Some things to support for future SDK releases.
 - `OneSignal.showHttpPermissionRequest()`
 - `OneSignal.getSubscription()`
 - `OneSignal.registerForPushNotifications({autoAccept: true})`
+- ```
+    if (OneSignal.subscriptionBell &&
+        OneSignal.subscriptionBell.hide) {
+      OneSignal.subscriptionBell.hide();
+    }
+    else if (OneSignal.notifyButton &&
+             OneSignal.notifyButton.launcher) {
+      OneSignal.notifyButton.launcher.hide();
+    }
+  ```
