@@ -47,9 +47,9 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
 5. Refresh the site to accept push notifications from OneSignal:
 
-![](http://i.imgur.com/H0Aqd6A.jpg)
+    ![](http://i.imgur.com/H0Aqd6A.jpg)
 
-**OneSignal Safari Details:**
+    **OneSignal Safari Details:**
 
     - Device Token
 
