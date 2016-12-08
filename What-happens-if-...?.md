@@ -80,6 +80,20 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 }
            ```
 
+6. Notification from OneSignal:
+
+  - Clicking it links to https://onesignal.com
+  - Click is [recorded]](https://onesignal.com/apps/c9c4a506-8351-11e5-8d7d-a0369f2d9328/notifications/7b8c1783-62a9-44b5-8b3f-8df58e79942c)
+
+  ![](http://i.imgur.com/uqJTu7s.png)
+
+7. Notification from PushAssist
+
+  - Clicking it links to https://pushassist.com
+  - Click is _not recorded_ on the PushAssist dashboard, but this is probably because the notification clicks aren't working for PushAssist (tested clearing all site data and permissions again on Safari and resubscribed, and notification clicks were not recorded for Safari. Tested PushAssist on Chrome and clicks were recorded for Chrome (12-7-2016)).
+
+  ![](http://i.imgur.com/EdhjD7b.png)
+
 # Why can't web push subscribers be exported or imported from OneSignal to another push provider?
 
 When our service workers are replaced by another push provider's service workers, after the browser update process forces the other push provider's service workers to be active, the onInstall / onActive method of the other push provider's service workers can unsubscribe from push and resubscribe for push under the other provider. This isn't exactly the same as exporting/importing subscribers since the existing subscribers can't immediately be sent a push message from an other push provider. The browser auto-update takes time (only if the user is connected to the internet, for example).
