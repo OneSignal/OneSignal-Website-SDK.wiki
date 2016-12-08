@@ -100,6 +100,14 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
   `SafariRemoteNotificationPermission {deviceToken: "5A56D0081CEE045184FCCB0610764D89017587EC43E464368D81508DCAE20904", permission: "granted"}`
 
+Based on the `apsd` logs, it seems like the topics are different:
+
+`Dec  7 16:52:37 COMPUTER-jpang apsd[77]: <APSCourier: 0x7f99f0e09f60>: Received high priority message for topic 'web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f' with payload`
+
+`Dec  7 16:52:15 COMPUTER-jpang apsd[77]: <APSCourier: 0x7f99f0e09f60>: Received high priority message for topic 'web.com.pushassist.push' with payload`
+
+In conclusion, it seems like Safari subscription between different push providers requires subscribing, and notifications are treated separately. We also tested switching out OneSignal app with another on a Safari website (with different web IDs), and we were still re-prompted.
+
 # Why can't web push subscribers be exported or imported from OneSignal to another push provider?
 
 When our service workers are replaced by another push provider's service workers, after the browser update process forces the other push provider's service workers to be active, the onInstall / onActive method of the other push provider's service workers can unsubscribe from push and resubscribe for push under the other provider. This isn't exactly the same as exporting/importing subscribers since the existing subscribers can't immediately be sent a push message from an other push provider. The browser auto-update takes time (only if the user is connected to the internet, for example).
