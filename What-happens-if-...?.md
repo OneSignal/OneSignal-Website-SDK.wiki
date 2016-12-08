@@ -77,7 +77,6 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 	"websitePushID": "web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f",
 	"allowedDomains": ["http://notify.tech", "http://www.notify.tech", "https://notify.tech", "https://www.notify.tech"],
 	"urlFormatString": "https://onesignal.com/sdks/safariNotificationOpened?params=%@",
-	"authenticationToken": "1234567890123456",
 	"webServiceURL": "https://onesignal.com/api/v1/safari"
 }
            ```
