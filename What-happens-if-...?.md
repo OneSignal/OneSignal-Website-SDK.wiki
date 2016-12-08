@@ -1,3 +1,48 @@
+# Do we get duplicate notifications for Safari web push if we switch between push providers?
+
+This was tested on https://notify.tech switching from PushAssist to OneSignal (testing Safari web push only).
+
+1. Clear all website data and push permissions for Safari, and restart Safari.
+
+2. Enable the _PushAssist_ WordPress plugin.
+
+3. Refresh the site to accept push notifications from PushAssist:
+
+    ![](http://i.imgur.com/8c8tY2X.jpg)
+
+    **PushAssist Safari Details:**
+
+    - Device Token
+
+      Executing `window.safari.pushNotification.permission('web.com.pushassist.push')` results in:
+
+      `SafariRemoteNotificationPermission {deviceToken: "5A56D0081CEE045184FCCB0610764D89017587EC43E464368D81508DCAE20904", permission: "granted"}`
+
+    - Safari Push Package
+
+         - POST request command:
+
+       ```
+      curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: 10488b0c-da82-d194-4b06-893bf39e88c4" -d '{
+  "subdomain": "onesignal",
+  "ipaddress": "50.131.165.48",
+  "segments": ""
+}' "https://pushassist.com/api/v1/pushPackages/web.com.pushassist.push"
+    ```
+
+         - Push Package `manifest.json`:
+
+           ```
+{
+    "websiteName": "onesignal",
+    "websitePushID": "web.com.pushassist.push",
+    "allowedDomains": ["https://onesignal.pushassist.com"],
+    "urlFormatString": "https://%@",
+    "authenticationToken": "onesignal-50.131.165.48-c050773f-a181-4304-a33d-503f795a4728",
+    "webServiceURL": "https://pushassist.com/api"
+}
+           ```
+
 # Why can't web push subscribers be exported or imported from OneSignal to another push provider?
 
 When our service workers are replaced by another push provider's service workers, after the browser update process forces the other push provider's service workers to be active, the onInstall / onActive method of the other push provider's service workers can unsubscribe from push and resubscribe for push under the other provider. This isn't exactly the same as exporting/importing subscribers since the existing subscribers can't immediately be sent a push message from an other push provider. The browser auto-update takes time (only if the user is connected to the internet, for example).
