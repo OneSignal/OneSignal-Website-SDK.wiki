@@ -94,6 +94,12 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
   ![](http://i.imgur.com/EdhjD7b.png)
 
+8. Interesting to note that, even when subscribing on a completely separate website https://onesignal.com/webpush on Safari, after clearing all data and permissions, the device token is the same:
+
+  `window.safari.pushNotification.permission('web.onesignal.auto.1b1338f0-ae7a-49c0-a5a1-0112be9b9bea')`:
+
+  `SafariRemoteNotificationPermission {deviceToken: "5A56D0081CEE045184FCCB0610764D89017587EC43E464368D81508DCAE20904", permission: "granted"}`
+
 # Why can't web push subscribers be exported or imported from OneSignal to another push provider?
 
 When our service workers are replaced by another push provider's service workers, after the browser update process forces the other push provider's service workers to be active, the onInstall / onActive method of the other push provider's service workers can unsubscribe from push and resubscribe for push under the other provider. This isn't exactly the same as exporting/importing subscribers since the existing subscribers can't immediately be sent a push message from an other push provider. The browser auto-update takes time (only if the user is connected to the internet, for example).
