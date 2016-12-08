@@ -22,15 +22,15 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
          - POST request command:
 
-       ```
+          ```
       curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: 10488b0c-da82-d194-4b06-893bf39e88c4" -d '{
   "subdomain": "onesignal",
   "ipaddress": "50.131.165.48",
   "segments": ""
 }' "https://pushassist.com/api/v1/pushPackages/web.com.pushassist.push"
-    ```
+           ```
 
-         - Push Package `manifest.json`:
+         - Push Package `website.json`:
 
            ```
 {
@@ -40,6 +40,45 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
     "urlFormatString": "https://%@",
     "authenticationToken": "onesignal-50.131.165.48-c050773f-a181-4304-a33d-503f795a4728",
     "webServiceURL": "https://pushassist.com/api"
+}
+           ```
+
+4. Disable _PushAssist_ and enable _OneSignal_.
+
+5. Refresh the site to accept push notifications from OneSignal:
+
+![](http://i.imgur.com/H0Aqd6A.jpg)
+
+**OneSignal Safari Details:**
+
+    - Device Token
+
+      Executing `window.safari.pushNotification.permission('web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f')` results in:
+
+      `SafariRemoteNotificationPermission {deviceToken: "5A56D0081CEE045184FCCB0610764D89017587EC43E464368D81508DCAE20904", permission: "granted"}`  
+
+      _Note_: This is the same device token.
+
+    - Safari Push Package
+
+         - POST request command:
+
+          ```
+     curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: a171c2fd-ef31-136f-1f26-8b5fcd04ba4e" -d '{
+  "app_id": "c9c4a506-8351-11e5-8d7d-a0369f2d9328"
+}' "https://onesignal.com/api/v1/safari/v1/pushPackages/web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f"
+           ```
+
+         - Push Package `website.json`:
+
+           ```
+{
+	"websiteName": "OneSignal Test WordPress Blog",
+	"websitePushID": "web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f",
+	"allowedDomains": ["http://notify.tech", "http://www.notify.tech", "https://notify.tech", "https://www.notify.tech"],
+	"urlFormatString": "https://onesignal.com/sdks/safariNotificationOpened?params=%@",
+	"authenticationToken": "1234567890123456",
+	"webServiceURL": "https://onesignal.com/api/v1/safari"
 }
            ```
 
