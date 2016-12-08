@@ -38,7 +38,6 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
     "websitePushID": "web.com.pushassist.push",
     "allowedDomains": ["https://onesignal.pushassist.com"],
     "urlFormatString": "https://%@",
-    "authenticationToken": "onesignal-50.131.165.48-c050773f-a181-4304-a33d-503f795a4728",
     "webServiceURL": "https://pushassist.com/api"
 }
            ```
