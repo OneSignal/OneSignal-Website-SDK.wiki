@@ -56,7 +56,7 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
       `SafariRemoteNotificationPermission {deviceToken: "5A56D0081CEE045184FCCB0610764D89017587EC43E464368D81508DCAE20904", permission: "granted"}`  
 
-      _Note_: This is the same device token.
+      **Note: This is the same device token.**
 
     - Safari Push Package
 
