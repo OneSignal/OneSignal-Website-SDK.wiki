@@ -1,6 +1,6 @@
 Web SDK Subscription Tracking Events
 
-| Popup Event Name | Event Arguments | Occurs when... |
+| HTTP/HTTPS Fullscreen Permission Message Event Name | Event Arguments | Occurs when... |
 | --- | --- | --- |
 | `popupLoad` |  | Popup window is opened |
 | `customPromptClick` | `{result: 'denied'}` | User clicks "No Thanks" on our prompt (not the browser's permission prompt). Popup window closes after this. |
@@ -10,7 +10,7 @@ Web SDK Subscription Tracking Events
 | `notificationPermissionChange` | `{to: 'granted'}`| The user granted notification permissions to the site (browser's permission prompt)|
 | `popupClose` |  | Popup window is closed |
 
-| Slidedown Event Name | Event Arguments | Occurs when... |
+| Slidedown Permission Message Event Name | Event Arguments | Occurs when... |
 | --- | --- | --- |
 | `popoverShown` |  | Slidedown prompt is shown to the user. Not always shown on page load, [see this doc](https://documentation.onesignal.com/docs/customize-permission-messages#section-why-isn-t-my-permission-message-showing-up-). |
 | `popoverAllowClick` |  | User clicks blue Continue button |
