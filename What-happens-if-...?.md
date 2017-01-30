@@ -1,7 +1,3 @@
-# What happens if a user "unsubscribes" by clearing the push permission?
-
-Suppose a user somehow gets unsubscribed (how?)? If you remove the allowed push permission (just removing, not clicking Block), and you resubscribe, you'll get the same Registration ID and same User ID which is still unsubscribed. The effect is, users will be shown to be "resubscribed" since our SDK sets the notification_types to subscribed, but when attempting to send a real message, the user becomes unsubscribed again.
-
 # Do we get duplicate notifications for Safari web push if we switch between push providers?
 
 This was tested on https://notify.tech switching from PushAssist to OneSignal (testing Safari web push only).
