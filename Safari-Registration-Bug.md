@@ -12,10 +12,12 @@ Ordered by most likely to least likely:
 
 3. The icon must be square (width equal to height).
 
-4. The icon's DPI must be 72x72. 
+4. Make sure you're not browsing Safari in a Private window.
+
+5. The icon's DPI must be 72x72. 
 
   This can be checked using ImageMagick, with the command `identify -format "%w x %h %x x %y" PATH_TO_FILE`.
 
-5. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
+6. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
 
-6. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
+7. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
