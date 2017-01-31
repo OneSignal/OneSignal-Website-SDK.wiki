@@ -16,10 +16,10 @@ Ordered by most likely to least likely:
 
 5. Make sure you're using Safari on iOS. Safari on Windows is not supported. Some users might download Safari 5.1.7 to test out push notifications, but the only Safari that is supported is Safari 7.1+ on the Mac OS X operating system.
 
-5. The icon's DPI must be 72x72. 
+6. The icon's DPI must be 72x72. 
 
   This can be checked using ImageMagick, with the command `identify -format "%w x %h %x x %y" PATH_TO_FILE`.
 
-6. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
+7. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
 
-7. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
+8. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
