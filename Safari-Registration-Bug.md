@@ -2,26 +2,20 @@
 
 For some Safari settings, Safari returns a ` SafariRemoteNotificationPermission {deviceToken: null, permission: "denied"}`.
 
-### Initial Solutions / Workarounds
+### Things to Check For
 
-- Confusingly, some Safari configurations are completely correct, and when removing the Safari platform and re-creating it with the same settings, a valid deviceToken is subsequently returned and the permission prompt is shown
-- Sometimes all icons need to be set in the package
+Ordered by most likely to least likely:
 
-### Debugging Attempts
+1. The Safari Site URL's origin must match the origin in your address bar. Even if your `hosts` file allows for an alias, you must use the actual origin listed in the Site URL when subscribing. The Site URL is even case-sensitive.
 
-1. Following instructions on [Troubleshooting Push Notifications](https://developer.apple.com/library/prerelease/content/technotes/tn2265/_index.html):
+2. The `safari_web_id` parameter must match the Safari Web ID in the app's platform settings. Make sure it isn't being overridden by another value.
 
-    ```
-$ sudo touch /Library/Logs/apsd.log
-$ sudo defaults write /Library/Preferences/com.apple.apsd APSWriteLogs -bool TRUE
-$ sudo defaults write /Library/Preferences/com.apple.apsd APSLogLevel -int 7
-$ sudo killall apsd
-    ```
+3. The icon must be square (width equal to height).
 
-    Yields no output when directly calling `registerForPushNotifications()` to see the `Permission denied` error.
+4. The icon's DPI must be 72x72. 
 
-2. Mac OS X's `Console.app` shows no output when directly calling `registerForPushNotifications()`.
+  This can be checked using ImageMagick, with the command `identify -format "%w x %h %x x %y" PATH_TO_FILE`.
 
-## Solution
+5. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
 
-Change Safari icons upload to just one textbox to guarantee correct icon size. Won't fix underlying mysterious problem, but will make our packages technically correct and easier for users to make correct which should reduce occurrence of this issue.
+6. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
