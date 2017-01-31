@@ -14,6 +14,8 @@ Ordered by most likely to least likely:
 
 4. Make sure you're not browsing Safari in a Private window.
 
+5. Make sure you're using Safari on iOS. Safari on Windows is not supported. Some users might download Safari 5.1.7 to test out push notifications, but the only Safari that is supported is Safari 7.1+ on the Mac OS X operating system.
+
 5. The icon's DPI must be 72x72. 
 
   This can be checked using ImageMagick, with the command `identify -format "%w x %h %x x %y" PATH_TO_FILE`.
