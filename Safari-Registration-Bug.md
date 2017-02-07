@@ -14,7 +14,7 @@ Ordered by most likely to least likely:
 
 4. Make sure you're not browsing Safari in a Private window.
 
-5. Make sure you're using Safari on iOS. Safari on Windows is not supported. Some users might download Safari 5.1.7 to test out push notifications, but the only Safari that is supported is Safari 7.1+ on the Mac OS X operating system.
+5. Make sure you're not using Safari on iOS. Safari on Windows is not supported. Some users might download Safari 5.1.7 to test out push notifications, but the only Safari that is supported is Safari 7.1+ on the Mac OS X operating system.
 
 6. The icon's DPI must be 72x72. 
 
