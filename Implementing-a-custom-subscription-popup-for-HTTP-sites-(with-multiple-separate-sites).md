@@ -1,3 +1,5 @@
+**Note:** This hasn't been updated in a while. Formatting is a little off.
+
 ### Introduction
 
 Web push is not supported on insecure non-HTTPS sites. As a workaround, we and other push providers simulate web push on HTTP sites by opening a popup to a subdomain of our own secure site (e.g. https://*subdomain*.onesignal.com). 
