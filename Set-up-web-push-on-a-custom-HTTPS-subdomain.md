@@ -8,7 +8,7 @@ Users are then subscribing to https://*subdomain*.onesignal.com, and not subscri
 
 This guide will walk you through how.
 
-### Technical Info
+### Points to Know
 
 - OneSignal will not be used on yoursite.com
 - OneSignal will only be used on your-custom-subdomain.yoursite.com
