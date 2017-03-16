@@ -17,7 +17,7 @@ This guide will walk you through how.
 
   This is to know whether the user is subscribed or not, and to perform other SDK operations. You will need to perform cross-domain messaging to the iFrame pointing to *your-custom-subdomain*.onesignal.com. An iFrame is required, because only same-origin pages are allowed to read data stored on the origin's IndexedDB database (due to the same-origin policy), and the iFrame post-messages this data back to the host page.
 
-### Demo
+### Online Demo
 
 - See [Custom Push Origin Demo](https://onesignal.github.io/CustomPushOriginDemo/) -- this is equivalent to *yoursite.com*.
 - See [Custom Push Origin *Subdomain* Demo](https://onesignal.github.io/CustomPushOriginSubdomainDemo/) -- this is equivalent to *your-custom-subdomain*.yoursite.com.
