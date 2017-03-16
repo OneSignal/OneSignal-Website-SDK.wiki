@@ -35,6 +35,8 @@ Open Source At:
 
 **Note 2:** Be sure to substitute critical values like `appId` with your own app ID. Also make sure step #2 has been completed before moving on to step #3 so that a `manifest.json` file exists.
 
+**Note 3:** Please don't skip step 6. It ensures that the web SDK your users use will always be up to date. Important bug fixes get made, so be sure to do step #6!
+
 1. Choose a subdomain to subscribe users on (e.g. https://push.yoursite.com). Create a blank (for now) subscription page like https://push.yoursite.com/subscribe where users will be redirected to in the HTTP subscription popup. Create another blank page (just for now) like https://push.yoursite.com/iframe to be used later for the iframe you'll place on each of your sites.
 
     *What you've made*: A subdomain to subscribe users on, and two blank pages to be used later on in this guide (e.g. /subscribe and /iframe).
