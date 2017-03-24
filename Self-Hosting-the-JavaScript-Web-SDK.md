@@ -6,7 +6,7 @@ We host this file on Cloudflare's international CDN with a 2 or 3 days browser c
 
 ## Technical Instructions if you wish to proceed with hosting the SDK yourself anway 
 
-**&#x1F534; Please update your SDK version regularly. Releases more than a few weeks old may become incompatible. &#x1F534;**
+**&#x1F534; Please update your SDK version regularly. Releases more than a few weeks old may become incompatible.**
 
 - Web SDK releases are tagged by version (an incrementing integer) (e.g. `v120085`)
 - [Browse tags online using GitHub](https://github.com/OneSignal/OneSignal-Website-SDK/tags) or through the Git command line tool. When browsing online, select the latest tag and download the source
