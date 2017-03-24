@@ -6,7 +6,7 @@ In case of issues, we make the best effort to configure easy rollbacks in events
 
 ## Technical Instructions
 
-**Please update your SDK version regularly**. From time to time, we add new features and bug fixes to our SDK. Releases more than a few weeks old may become incompatible.
+**&#x1F534; Please update your SDK version regularly. Releases more than a few weeks old may become incompatible. &#x1F534;**
 
 - Web SDK releases are tagged by version (an incrementing integer) (e.g. `v120085`)
 - [Browse tags online using GitHub](https://github.com/OneSignal/OneSignal-Website-SDK/tags) or through the Git command line tool. When browsing online, select the latest tag and download the source
