@@ -13,7 +13,7 @@ If you choose to use our CDN-hosted version, we make the best effort to configur
 
 ### HTTPS Web Push Integrations
 
-1. When referencing the OneSignal SDK in your source code, replace:
+1. When referencing the OneSignal SDK on your webpages, replace:
 
     ```html
     <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async="async"></script>
