@@ -6,9 +6,9 @@ If you choose to use our CDN-hosted version, we make the best effort to configur
 
 ## Technical Instructions
 
-- Web SDK releases are tagged using semantic versioning (e.g. `v1.0.0`)
+- Web SDK releases are tagged by version (an incrementing integer) (e.g. `v120085`)
 - [Browse tags online using GitHub](https://github.com/OneSignal/OneSignal-Website-SDK/tags) or through the Git command line tool. When browsing online, select the latest tag and download the source
-- The release should be availabe in `<repository root>/dist`
+- The release should be available in `<repository root>/dist`
 - See the `README.md` file in `<repository root>/dist`, and the instructions below
 
 ### HTTPS Web Push Integrations
