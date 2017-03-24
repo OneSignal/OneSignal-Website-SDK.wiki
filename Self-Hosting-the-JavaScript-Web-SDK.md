@@ -6,6 +6,36 @@ If you choose to use our CDN-hosted version, we make the best effort to configur
 
 ## Technical Instructions
 
+- Web SDK releases are tagged using semantic versioning (e.g. `v1.0.0`)
+- [Browse tags online using GitHub](https://github.com/OneSignal/OneSignal-Website-SDK/tags) or through the Git command line tool. When browsing online, select the latest tag and download the source
+- The release should be availabe in `<repository root>/dist`
+- See the `README.md` file in `<repository root>/dist`, and the instructions below
+
 ### HTTPS Web Push Integrations
 
-1. 
+1. When referencing the OneSignal SDK in your source code, replace:
+
+    ```html
+    <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async="async"></script>
+    ```
+
+    with your own copy, e.g.:
+
+    ```html
+    <script src="https://yoursite.com/assets/OneSignalSDK.js" async="async"></script>
+    ```
+
+2. Modify *both* `OneSignalSDKWorker.js` and `OneSignalSDKUpdaterWorker.js` identically, replacing:
+
+    ```js
+    importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js');
+    ```
+
+    with your own copy. Any valid URL (a relative URL to your site, an absolute URL to a CDN) is fine here, e.g.:
+
+
+    ```js
+    importScripts('https://yoursite.com/assets/OneSignalSDK.js');
+    ```
+
+    - The file names `OneSignalSDKWorker.js` and `OneSignalSDKUpdaterWorker.js` should stay the same. If 
