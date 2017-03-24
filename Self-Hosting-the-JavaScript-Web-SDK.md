@@ -1,10 +1,12 @@
 ## Don't Host It Yourself If You Don't Need To
 
-From time to time, we add new features and bug fixes to our SDK. **Please update your SDK version regularly**. Releases more than a few weeks old may become incompatible.
+Users should almost always use our CDN-hosted version.
 
-If you choose to use our CDN-hosted version, we make the best effort to configure easy rollbacks in events of things not working. We host this file on Cloudflare's international CDN with a 2 or 3 days browser cache duration. OneSignal is used widely enough that many users will already have this file in their browser cache when they visit a new client's website. In cases where we plan to make an update to it in the near future, we will sometimes temporarily lower the browser caching duration so that the previous version is promptly expired much sooner.
+In case of issues, we make the best effort to configure easy rollbacks in events of bugs. We host this file on Cloudflare's international CDN with a 2 or 3 days browser cache duration. OneSignal is used widely enough that many users will already have this file in their browser cache when they visit a new client's website. In cases where we plan to make an update to it in the near future, we will sometimes temporarily lower the browser caching duration so that the previous version is promptly expired much sooner.
 
 ## Technical Instructions
+
+**Please update your SDK version regularly**. From time to time, we add new features and bug fixes to our SDK. Releases more than a few weeks old may become incompatible.
 
 - Web SDK releases are tagged by version (an incrementing integer) (e.g. `v120085`)
 - [Browse tags online using GitHub](https://github.com/OneSignal/OneSignal-Website-SDK/tags) or through the Git command line tool. When browsing online, select the latest tag and download the source
