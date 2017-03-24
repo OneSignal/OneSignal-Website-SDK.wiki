@@ -1,6 +1,6 @@
 ## Don't Host It Yourself If You Don't Need To
 
-Users should almost always use our CDN-hosted version. OneSignal's javascript libraries are often updated to support new features, support browser changes, and to work around browser bugs or bugs in other software libraries.
+Users should almost always use our CDN-hosted version. OneSignal's JavaScript libraries are often updated to support new features, support browser changes, and to work around browser bugs or bugs in other software libraries.
 
 We host this file on Cloudflare's international CDN with a 2 or 3 days browser cache duration. OneSignal is used widely enough that many users will already have this file in their browser cache when they visit a new client's website. In cases where we plan to make an update to it in the near future, we will temporarily lower the browser caching duration so that the previous version is promptly expired much sooner.
 
