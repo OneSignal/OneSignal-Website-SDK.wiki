@@ -23,3 +23,5 @@ Ordered by most likely to least likely:
 7. If a custom certificate is used, it may be invalid. Recreate the Safari platform using an auto-generated certificate.
 
 8. Finally, the auto-generated certificate may not be working correctly. Recreate the Safari platform using another auto-generated certificate.
+
+9. A client has gotten this to work just by restarting Safari.
