@@ -26,3 +26,12 @@ Some things to support for future SDK releases.
       OneSignal.notifyButton.launcher.hide();
     }
   ```
+
+## Misc
+
+From https://gist.github.com/jasonpang/81b2bdbc5788dfcac322d9247b2c0e1a:
+
+- `OneSignal.config.welcomeNotification`
+- `OneSignal.config`
+- `OneSignal.once('register')`
+- ` OneSignal.subscriptionHelper.registerForW3CPush({})`
