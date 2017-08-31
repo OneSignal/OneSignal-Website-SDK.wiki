@@ -41,7 +41,7 @@ then you'll need to follow this modified AMP web push setup guide.
       - https://your-old-subdomain.onesignal.com
       - https://your-old-subdomain.os.tc
 
-2. For each origin that you own and control (not the onesignal.com or os.tc origins), **download the file below and upload it to the origin**. The file does not need to be at the site root, but it's easiest if you place it there.
+2. **For non-onesignal.com and non-os.tc origins, download the file below and upload it to each origin in step 1**. The file does not need to be at the site root, but it's easiest if you place it there.
 
    - [amp-remote-frame.html](https://raw.githubusercontent.com/OneSignal/amp-web-push/publisher-files/amp-remote-frame.html)
 
@@ -55,13 +55,17 @@ then you'll need to follow this modified AMP web push setup guide.
 
    If some of the URLs are subdomain.onesignal.com / subdomain.os.tc, keep the two existing URLs but replace `your-old-subdomain` and `YOUR-APP-ID` with the correct values for your app.
 
-4. **Download the files below and upload it only to your main website**. Upload it to the website where new users are getting subscribed. It shouldn't be any site on the list from step 1. The files do not have to exist at the root of your site; you can add the files to subdirectories.
+4. **Upload the amp-multiple-helper-iframe.html file from the previous step to your main website only**. This is the site where new users are getting subscribed.
 
-   - [amp-multiple-helper-frame.html](https://raw.githubusercontent.com/OneSignal/amp-web-push/publisher-files/amp-multiple-helper-frame.html)
+   For example, if new users are being subscribed on `https://new-site.com`, the files should be available at `https://new-site.com/amp-multiple-helper-frame.html` and `https://new-site.com/amp-permission-dialog.html` only.
+
+   It shouldn't be any site on the list from step 1. 
+
+4. **Download the file below and upload it to your main website only**.
 
    - [amp-permission-dialog.html](https://raw.githubusercontent.com/OneSignal/amp-web-push/publisher-files/amp-permission-dialog.html)
 
-    For example, if new users are being subscribed on `https://new-site.com`, the files should be available at `https://new-site.com/amp-multiple-helper-frame.html` and `https://new-site.com/amp-permission-dialog.html` only.
+    Just like the step above.
 
 5. **Follow our [AMP web push setup guide](https://documentation.onesignal.com/v3.0/docs/amp-web-push-setup), but replace step 4 in the guide with the modified instructions below.**
 
