@@ -22,24 +22,24 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
 
          - POST request command:
 
-          ```
-      curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: 10488b0c-da82-d194-4b06-893bf39e88c4" -d '{
-  "subdomain": "onesignal",
-  "ipaddress": "50.131.165.48",
-  "segments": ""
-}' "https://pushassist.com/api/v1/pushPackages/web.com.pushassist.push"
+           ```
+            curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: 10488b0c-da82-d194-4b06-893bf39e88c4" -d '{
+              "subdomain": "onesignal",
+              "ipaddress": "50.131.165.48",
+              "segments": ""
+            }' "https://pushassist.com/api/v1/pushPackages/web.com.pushassist.push"
            ```
 
          - Push Package `website.json`:
 
            ```
-{
-    "websiteName": "onesignal",
-    "websitePushID": "web.com.pushassist.push",
-    "allowedDomains": ["https://onesignal.pushassist.com"],
-    "urlFormatString": "https://%@",
-    "webServiceURL": "https://pushassist.com/api"
-}
+            {
+                "websiteName": "onesignal",
+                "websitePushID": "web.com.pushassist.push",
+                "allowedDomains": ["https://onesignal.pushassist.com"],
+                "urlFormatString": "https://%@",
+                "webServiceURL": "https://pushassist.com/api"
+            }
            ```
 
 4. Disable _PushAssist_ and enable _OneSignal_.
@@ -63,27 +63,27 @@ This was tested on https://notify.tech switching from PushAssist to OneSignal (t
          - POST request command:
 
           ```
-     curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: a171c2fd-ef31-136f-1f26-8b5fcd04ba4e" -d '{
-  "app_id": "c9c4a506-8351-11e5-8d7d-a0369f2d9328"
-}' "https://onesignal.com/api/v1/safari/v1/pushPackages/web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f"
+            curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H "Postman-Token: a171c2fd-ef31-136f-1f26-8b5fcd04ba4e" -d '{
+              "app_id": "c9c4a506-8351-11e5-8d7d-a0369f2d9328"
+            }' "https://onesignal.com/api/v1/safari/v1/pushPackages/web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f"
            ```
 
          - Push Package `website.json`:
 
            ```
-{
-	"websiteName": "OneSignal Test WordPress Blog",
-	"websitePushID": "web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f",
-	"allowedDomains": ["http://notify.tech", "http://www.notify.tech", "https://notify.tech", "https://www.notify.tech"],
-	"urlFormatString": "https://onesignal.com/sdks/safariNotificationOpened?params=%@",
-	"webServiceURL": "https://onesignal.com/api/v1/safari"
-}
+            {
+              "websiteName": "OneSignal Test WordPress Blog",
+              "websitePushID": "web.onesignal.auto.115f8fcb-d4e8-44f7-85e0-0f5ff0e5093f",
+              "allowedDomains": ["http://notify.tech", "http://www.notify.tech", "https://notify.tech", "https://www.notify.tech"],
+              "urlFormatString": "https://onesignal.com/sdks/safariNotificationOpened?params=%@",
+              "webServiceURL": "https://onesignal.com/api/v1/safari"
+            }
            ```
 
 6. Notification from OneSignal:
 
   - Clicking it links to https://onesignal.com
-  - Click is [recorded]](https://onesignal.com/apps/c9c4a506-8351-11e5-8d7d-a0369f2d9328/notifications/7b8c1783-62a9-44b5-8b3f-8df58e79942c)
+  - Click is [recorded](https://onesignal.com/apps/c9c4a506-8351-11e5-8d7d-a0369f2d9328/notifications/7b8c1783-62a9-44b5-8b3f-8df58e79942c)
 
   ![](http://i.imgur.com/uqJTu7s.png)
 
