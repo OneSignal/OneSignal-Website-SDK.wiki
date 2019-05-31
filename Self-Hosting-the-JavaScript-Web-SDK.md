@@ -4,7 +4,7 @@ Users should almost always use our CDN-hosted version. OneSignal's JavaScript li
 
 We host this file on Cloudflare's international CDN with a 2 or 3 days browser cache duration. OneSignal is used widely enough that many users will already have this file in their browser cache when they visit a new client's website. In cases where we plan to make an update to it in the near future, we will temporarily lower the browser caching duration so that the previous version is promptly expired much sooner.
 
-## Technical Instructions if you wish to proceed with hosting the SDK yourself anway 
+## Technical Instructions if you wish to proceed with hosting the SDK yourself anyway 
 
 **&#x1F534; Please update your SDK version regularly. Releases more than a few weeks old may become incompatible.**
 
@@ -15,7 +15,14 @@ We host this file on Cloudflare's international CDN with a 2 or 3 days browser c
 
 ### HTTPS Web Push Integrations
 
-1. When referencing the OneSignal SDK on your webpages, replace:
+1. Download the following files
+   - https://cdn.onesignal.com/sdks/OneSignalSDK.js
+   - https://cdn.onesignal.com/sdks/OneSignalPageSDKES6.js
+   - https://cdn.onesignal.com/sdks/OneSignalSDKWorker.js
+
+2. Open `OneSignalSDK.js` and find `https://cdn.onesignal.com/sdks/` and replace with your domain.
+
+3. When referencing the OneSignal SDK on your webpages, replace:
 
     ```html
     <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async="async"></script>
@@ -27,7 +34,7 @@ We host this file on Cloudflare's international CDN with a 2 or 3 days browser c
     <script src="https://yoursite.com/assets/OneSignalSDK.js" async="async"></script>
     ```
 
-2. Modify *both* `OneSignalSDKWorker.js` and `OneSignalSDKUpdaterWorker.js` identically, replacing:
+4. Modify *both* `OneSignalSDKWorker.js` and `OneSignalSDKUpdaterWorker.js` identically, replacing:
 
     ```js
     importScripts('https://cdn.onesignal.com/sdks/OneSignalSDK.js');
