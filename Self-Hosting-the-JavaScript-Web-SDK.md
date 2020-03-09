@@ -51,4 +51,4 @@ We host this file on Cloudflare's international CDN with a 2 or 3 days browser c
          - Have the same file names
          - Be accessible from the root of your site, and not a subfolder
 
-      If you'd like to move the worker file locations, please see [Can the worker files be served from a subfolder of my site?](https://documentation.onesignal.com/docs/web-push-sdk-setup-https#section-can-manifest-json-onesignalsdkworker-js-and-onesignalsdkupdaterworker-js-be-served-from-a-subfolder-of-my-site-).
+      If you'd like to move the worker file locations, please see [Can the worker files be served from a subfolder of my site?](https://documentation.onesignal.com/docs/web-push-setup-faq#section-can-one-signal-sdk-files-be-served-from-a-subfolder-of-my-site).
