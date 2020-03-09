@@ -34,8 +34,6 @@ We host this file on Cloudflare's international CDN with a 2 or 3 days browser c
     <script src="https://yoursite.com/assets/OneSignalSDK.js" async="async"></script>
     ```
 
-Currently, `OneSignalSDK.js` points to `OneSignalPageSDKES6.js` only on our domain. There is not a way to configure this in our build process at this time. `OneSignalPageSDKES6.js` can be loaded if the browser supports ES6, which would require implementing your own javascript browser check.
-
 4. Modify *both* `OneSignalSDKWorker.js` and `OneSignalSDKUpdaterWorker.js` identically, replacing:
 
     ```js
